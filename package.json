@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:demo": "DEMO_BASE_PATH=/libreria-dorado next build"
   },
   "dependencies": {
     "lucide-react": "^0.554.0",
