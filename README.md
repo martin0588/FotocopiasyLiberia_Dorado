@@ -47,4 +47,4 @@ app/
 
 ## Equipo
 
-Proyecto desarrollado en equipo. Consulta la lista de [contribuidores](https://github.com/martin0588/FotocopiasyLiberia_Dorado/graphs/contributors).
+Proyecto desarrollado en equipo. Consulta la lista de [contribuidores](https://github.com/martin0588/libreria-dorado/graphs/contributors).
