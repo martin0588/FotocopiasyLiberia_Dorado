@@ -2,6 +2,8 @@
 
 Aplicación web para la tienda Fotocopias y Librería Dorado: catálogo de productos, carrito, reservas y contacto.
 
+**[Ver demo en vivo](https://martin0588.github.io/libreria-dorado/)**
+
 <img src="docs/catalogo.png" alt="Catálogo en el móvil" width="320">
 
 ## Funcionalidades
