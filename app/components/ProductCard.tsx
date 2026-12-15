@@ -34,7 +34,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
   const [pop, setPop] = React.useState(false);
 
   // Función que agrega al carrito + animación
-  const handleAdd = (e: any) => {
+  const handleAdd = (e: React.MouseEvent) => {
     e.stopPropagation();
 
     addToCart({

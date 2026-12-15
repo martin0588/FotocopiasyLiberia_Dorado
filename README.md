@@ -1,15 +1,16 @@
 # Fotocopias y Librería Dorado
 
-Aplicación web para la tienda Fotocopias y Librería Dorado: catálogo de productos, cotización de servicios, reservas y contacto.
+Aplicación web para la tienda Fotocopias y Librería Dorado: catálogo de productos, carrito, reservas y contacto.
+
+<img src="docs/catalogo.png" alt="Catálogo en el móvil" width="320">
 
 ## Funcionalidades
 
 - Catálogo de productos con búsqueda y filtros
-- Favoritos y carrito de compra
-- Cotización de servicios
-- Sistema de reservas
+- Favoritos y carrito, con 5 % de descuento desde 5 productos
+- Reservas de productos y solicitudes personalizadas
 - Notificaciones
-- Página de empresa y contacto
+- Página de contacto
 - Navegación inferior (mobile-first)
 
 ## Stack
@@ -17,6 +18,7 @@ Aplicación web para la tienda Fotocopias y Librería Dorado: catálogo de produ
 - [Next.js](https://nextjs.org) 16 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
 - Estado compartido vía React Context (`CartContext`, `FavoritesContext`, `ReservasContext`)
+- Catálogo servido por [MockAPI](https://mockapi.io); favoritos y reservas se guardan en el navegador
 
 ## Desarrollo
 
@@ -36,11 +38,13 @@ npm run lint    # eslint
 
 ```
 app/
-├── components/       # UI: Header, BottomNav, ProductsGrid, ProductCard,
-│                      #  Buscar, Carrito, Reserva(s), Cotizar, Notificaciones,
-│                      #  Favorito, Contactanos, Empresa, FiltersBar
-├── page.tsx           # Home
-├── HomeClient.tsx
-├── reservasc/         # Página de reservas
-└── types.tsx
+├── page.tsx          Carga el catálogo
+├── HomeClient.tsx    Navegación entre vistas
+├── reservasc/        Página de reservas
+├── components/       Vistas, tarjetas y contextos
+└── types.tsx         Tipos compartidos
 ```
+
+## Equipo
+
+Proyecto desarrollado en equipo. Consulta la lista de [contribuidores](https://github.com/martin0588/FotocopiasyLiberia_Dorado/graphs/contributors).

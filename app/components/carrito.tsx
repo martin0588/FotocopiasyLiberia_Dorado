@@ -33,7 +33,7 @@ export default function CarritoPage() {
 
   const generarReserva = () => {
     if (cart.length === 0) return;
-    agregarReserva(cart);
+    agregarReserva(cart, total);
     clearCart();
   };
 
@@ -53,7 +53,7 @@ export default function CarritoPage() {
       }
     ];
 
-    agregarReserva(solicitud);
+    agregarReserva(solicitud, 0);
     setSolicitudTexto("");
   };
 

@@ -10,6 +10,8 @@ import {
   Check
 } from "lucide-react";
 import type { Product } from "../types";
+import { useCart } from "./CartContext";
+import { useFavorites } from "./FavoritesContext";
 
 // Interfaces
 interface BuscarItemProps {
@@ -302,7 +304,8 @@ export default function Buscar({ products = [] }: BuscarProps) {
   const [busqueda, setBusqueda] = useState("");
   const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const [seleccionados, setSeleccionados] = useState<(string | number)[]>([]);
-  const [favoritos, setFavoritos] = useState<(string | number)[]>([]);
+  const { addToCart } = useCart();
+  const { favorites, toggleFavorite } = useFavorites();
 
   const [filtros, setFiltros] = useState<Filtros>({
     categorias: [],
@@ -333,12 +336,12 @@ export default function Buscar({ products = [] }: BuscarProps) {
     });
   }, [products, busqueda, filtros.categorias]);
 
-  const handleToggleFavorito = (id: string | number) =>
-    setFavoritos((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    );
-
-  const handleAddToCart = (id: string | number) => console.log("Agregado al carrito:", id);
+  const withProduct = (action: (p: Product) => void) => (id: string | number) => {
+    const product = products.find((p) => p.id === id);
+    if (product) action(product);
+  };
+  const handleToggleFavorito = withProduct(toggleFavorite);
+  const handleAddToCart = withProduct(addToCart);
 
   const handleToggleComparar = (id: string | number) =>
     setSeleccionados((prev) =>
@@ -392,7 +395,7 @@ export default function Buscar({ products = [] }: BuscarProps) {
           onToggleFavorito={handleToggleFavorito}
           seleccionados={seleccionados}
           onToggleComparar={handleToggleComparar}
-          favoritos={favoritos}
+          favoritos={favorites.map((f) => f.id)}
         />
       </div>
 
