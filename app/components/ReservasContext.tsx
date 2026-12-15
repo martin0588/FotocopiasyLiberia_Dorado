@@ -1,10 +1,11 @@
 "use client";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext } from "react";
+import { useStoredList } from "./useStoredList";
 import type { Product } from "../types";
 
-type ReservaProducto = Product & { qty: number };
+export type ReservaProducto = Product & { qty: number };
 
-type Reserva = {
+export type Reserva = {
   id: string;
   fecha: string;
   estado: string;
@@ -16,42 +17,27 @@ type Reserva = {
 
 type ReservasContextType = {
   reservas: Reserva[];
-  agregarReserva: (productos: ReservaProducto[]) => void;
-  eliminarReserva?: (id: string) => void; // opcional por si luego lo agregas
+  agregarReserva: (productos: ReservaProducto[], total: number) => void;
+  eliminarReserva: (id: string) => void;
 };
 
 const ReservasContext = createContext<ReservasContextType | null>(null);
 
 export function ReservasProvider({ children }: { children: React.ReactNode }) {
-  const [reservas, setReservas] = useState<Reserva[]>([]);
+  const [reservas, setReservas] = useStoredList<Reserva>("reservas");
 
-  // ✅ cargar reservas guardadas (si ya usabas localStorage)
-  useEffect(() => {
-    const saved = localStorage.getItem("reservas");
-    if (saved) {
-      try {
-        setReservas(JSON.parse(saved));
-      } catch {
-        setReservas([]);
-      }
-    }
-  }, []);
-
-  // ✅ guardar reservas
-  useEffect(() => {
-    localStorage.setItem("reservas", JSON.stringify(reservas));
-  }, [reservas]);
-
-  const agregarReserva = (productos: ReservaProducto[]) => {
+  const agregarReserva = (productos: ReservaProducto[], total: number) => {
+    // Se parte del número más alto para no repetirlo si se eliminó alguna reserva
+    const ultimo = Math.max(
+      0,
+      ...reservas.map((r) => Number(r.id.replace("RES-", "")) || 0)
+    );
     const nueva: Reserva = {
-      id: "RES-" + String(reservas.length + 1).padStart(3, "0"),
+      id: "RES-" + String(ultimo + 1).padStart(3, "0"),
       fecha: new Date().toLocaleDateString(),
       estado: "Reservado",
       productos,
-      total: productos.reduce(
-        (sum, p) => sum + Number(p.price) * (p.qty ?? 1),
-        0
-      ),
+      total,
       lugar: "Papelería DORADO",
       direccion: "Av. Principal #123, Centro, La Paz",
     };
@@ -59,8 +45,11 @@ export function ReservasProvider({ children }: { children: React.ReactNode }) {
     setReservas((prev) => [...prev, nueva]);
   };
 
+  const eliminarReserva = (id: string) =>
+    setReservas((prev) => prev.filter((r) => r.id !== id));
+
   return (
-    <ReservasContext.Provider value={{ reservas, agregarReserva }}>
+    <ReservasContext.Provider value={{ reservas, agregarReserva, eliminarReserva }}>
       {children}
     </ReservasContext.Provider>
   );

@@ -1,18 +1,16 @@
 "use client";
 import { useState } from "react";
-import { Bell, Phone, Package, Calculator } from "lucide-react";
+import { Bell, Phone, Package } from "lucide-react";
 
 interface HeaderProps {
   onReservasClick?: () => void;
   onContactanosClick?: () => void;
-  onCotizarClick?: () => void;
   onNotificacionesClick?: () => void;
 }
 
 export default function Header({ 
   onReservasClick, 
   onContactanosClick, 
-  onCotizarClick,
   onNotificacionesClick 
 }: HeaderProps) {
 

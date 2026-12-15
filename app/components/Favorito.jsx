@@ -28,7 +28,7 @@ export default function Favorito() {
           <div className="grid grid-cols-2 gap-3">
             {favorites.map((p) => (
               <div key={p.id} className="bg-white rounded-xl p-3 shadow-sm">
-                <img src={p.image} className="w-full h-24 object-cover rounded-lg" />
+                <img src={p.image} alt={p.title} className="w-full h-24 object-cover rounded-lg" />
                 <p className="text-xs text-gray-500 mt-2">{p.category}</p>
                 <h3 className="text-sm font-semibold">{p.title}</h3>
                 <p className="text-xs text-gray-600">{p.description}</p>

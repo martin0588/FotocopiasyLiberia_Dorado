@@ -1,42 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Package, MapPin, Info, Trash2 } from "lucide-react";
-import type { Product } from "../types";
-
-// Producto dentro de la reserva (con qty)
-type ReservaProducto = Product & { qty: number };
-
-// Forma de una reserva guardada en localStorage
-type Reserva = {
-  id: string | number;
-  fecha?: string;
-  productos?: ReservaProducto[];
-  total: number;
-  lugar?: string;
-  direccion?: string;
-};
+import { useReservas } from "./ReservasContext";
 
 export default function Reservas() {
-  const [reservas, setReservas] = useState<Reserva[]>([]);
-
-  useEffect(() => {
-    const data: Reserva[] = JSON.parse(localStorage.getItem("reservas") || "[]");
-
-    // mostramos más nuevas primero
-    setReservas([...data].reverse());
-  }, []);
-
-  const eliminarReserva = (id: Reserva["id"]) => {
-    // reservas en pantalla están al revés (más nuevas arriba)
-    // filtramos esa lista
-    const filtradoPantalla = reservas.filter((r) => r.id !== id);
-    setReservas(filtradoPantalla);
-
-    // para guardar, volvemos al orden original (más viejas primero)
-    const paraGuardar = [...filtradoPantalla].reverse();
-    localStorage.setItem("reservas", JSON.stringify(paraGuardar));
-  };
+  const { reservas: guardadas, eliminarReserva } = useReservas();
+  // Las más nuevas primero
+  const reservas = [...guardadas].reverse();
 
   return (
     <div className="min-h-screen bg-gray-100 pb-24">
@@ -71,6 +41,7 @@ export default function Reservas() {
 
               <button
                 onClick={() => eliminarReserva(reserva.id)}
+                aria-label={`Eliminar reserva ${reserva.id}`}
                 className="text-red-500 hover:text-red-700"
               >
                 <Trash2 size={20} />
@@ -84,7 +55,7 @@ export default function Reservas() {
               {(reserva.productos ?? []).map((prod, i) => {
                 const safePrice = Number(prod.price || 0);
                 const qty = prod.qty ?? 1;
-                const desc = (prod as any).descripcion ?? prod.description;
+                const desc = prod.description;
 
                 return (
                   <div key={i} className="flex justify-between items-start mb-3">
